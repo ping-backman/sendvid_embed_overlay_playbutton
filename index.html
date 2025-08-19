@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Video Embed with Thumbnail</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    /* Responsive video container with 16:9 ratio */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 800px; /* optional: cap the width */
+      margin: auto;
+      padding-top: 56.25%; /* 16:9 aspect ratio */
+      overflow: hidden;
+      border-radius: 12px; /* optional: rounded corners */
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .video-wrapper iframe,
+    .video-wrapper img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+
+    /* Thumbnail */
+    .video-wrapper img {
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+    .video-wrapper img:hover {
+      opacity: 0.9;
+    }
+
+    /* Play button overlay */
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .play-button:hover {
+      background: rgba(0,0,0,0.8);
+    }
+    .play-button::before {
+      content: "";
+      display: block;
+      margin-left: 5px;
+      width: 0;
+      height: 0;
+      border-left: 25px solid white;
+      border-top: 15px solid transparent;
+      border-bottom: 15px solid transparent;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="video-wrapper" id="videoContainer">
+    <!-- Thumbnail -->
+    <img 
+      src="https://thumbs2.sendvid.com/40/f0/dai1ytu4.jpg" 
+      id="videoThumbnail"
+      alt="Video Thumbnail">
+
+    <!-- Play Button Overlay -->
+    <div class="play-button" id="playBtn"></div>
+
+    <!-- Iframe (hidden initially) -->
+    <iframe 
+      id="videoFrame"
+      src=""
+      allow="autoplay; fullscreen"
+      sandbox="allow-scripts allow-same-origin"
+      style="display: none;">
+    </iframe>
+  </div>
+
+  <script>
+    const thumb = document.getElementById('videoThumbnail');
+    const frame = document.getElementById('videoFrame');
+    const playBtn = document.getElementById('playBtn');
+
+    function playVideo() {
+      frame.src = "https://sendvid.com/embed/dai1ytu4?autoplay=1";
+      thumb.style.display = "none";
+      playBtn.style.display = "none";
+      frame.style.display = "block";
+    }
+
+    thumb.addEventListener('click', playVideo);
+    playBtn.addEventListener('click', playVideo);
+  </script>
+
+</body>
+</html>
